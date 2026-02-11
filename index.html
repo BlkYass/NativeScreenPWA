@@ -1,106 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Native Camera Recorder</title>
-
-  <!-- PWA -->
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#111111" />
-
-  <!-- Minimal Dark Styling -->
-  <style>
-    body {
-      margin: 0;
-      background: #111;
-      color: #eee;
-      font-family: monospace;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-    }
-
-    h1 {
-      margin-bottom: 20px;
-      font-size: 20px;
-    }
-
-    video {
-      width: 90%;
-      max-width: 400px;
-      border-radius: 10px;
-      background: black;
-      margin-bottom: 20px;
-    }
-
-    .controls {
-      display: flex;
-      gap: 15px;
-    }
-
-    button {
-      padding: 10px 20px;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    #startBtn {
-      background: #16a34a;
-      color: white;
-    }
-
-    #stopBtn {
-      background: #dc2626;
-      color: white;
-    }
-
-    #downloadLink {
-      margin-top: 20px;
-      color: #38bdf8;
-      display: none;
-      text-decoration: underline;
-    }
-
-    .recording-dot {
-      width: 12px;
-      height: 12px;
-      background: red;
-      border-radius: 50%;
-      margin-left: 8px;
-      display: none;
-      animation: blink 1s infinite;
-    }
-
-    @keyframes blink {
-      0% { opacity: 1; }
-      50% { opacity: 0.3; }
-      100% { opacity: 1; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Test</title>
 </head>
+<body style="background:#111;color:white;text-align:center;font-family:monospace;">
 
-<body>
+  <h2>Camera + Mic Test</h2>
 
-  <h1>
-    📷 Camera Recorder
-    <span class="recording-dot" id="recDot"></span>
-  </h1>
+  <video id="video" autoplay playsinline style="width:90%;max-width:400px;background:black;"></video>
+  <br><br>
 
-  <video id="preview" autoplay playsinline muted></video>
+  <button onclick="startCamera()">Start Camera</button>
 
-  <div class="controls">
-    <button id="startBtn">Start</button>
-    <button id="stopBtn" disabled>Stop</button>
-  </div>
+  <script>
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: true
+        });
 
-  <a id="downloadLink">Download Recording</a>
+        document.getElementById("video").srcObject = stream;
+        alert("Camera started successfully!");
 
-  <script src="script.js"></script>
+      } catch (err) {
+        alert("ERROR: " + err.message);
+        console.error(err);
+      }
+    }
+  </script>
 
 </body>
 </html>
