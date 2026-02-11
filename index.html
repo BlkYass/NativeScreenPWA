@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Screen Recorder PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-gray-100 flex flex-col items-center justify-center min-h-screen font-mono">
+  <h1 class="text-2xl mb-6">📹 Mobile Screen + Mic Recorder</h1>
+
+  <video id="preview" class="w-80 h-60 bg-black mb-4" autoplay muted></video>
+
+  <div class="flex space-x-4">
+    <button id="startBtn" class="px-4 py-2 bg-green-600 rounded">Start Recording</button>
+    <button id="stopBtn" class="px-4 py-2 bg-red-600 rounded" disabled>Stop Recording</button>
+  </div>
+
+  <a id="downloadLink" class="mt-4 text-blue-400 underline hidden">Download Recording</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
