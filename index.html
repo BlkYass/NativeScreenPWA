@@ -2,23 +2,105 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Native Screen Recorder PWA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Native Camera Recorder</title>
+
+  <!-- PWA -->
   <link rel="manifest" href="manifest.json" />
-  <link href="style.css" rel="stylesheet">
+  <meta name="theme-color" content="#111111" />
+
+  <!-- Minimal Dark Styling -->
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #eee;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    video {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 10px;
+      background: black;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #startBtn {
+      background: #16a34a;
+      color: white;
+    }
+
+    #stopBtn {
+      background: #dc2626;
+      color: white;
+    }
+
+    #downloadLink {
+      margin-top: 20px;
+      color: #38bdf8;
+      display: none;
+      text-decoration: underline;
+    }
+
+    .recording-dot {
+      width: 12px;
+      height: 12px;
+      background: red;
+      border-radius: 50%;
+      margin-left: 8px;
+      display: none;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+  </style>
 </head>
-<body class="bg-gray-900 text-gray-100 flex flex-col items-center justify-center min-h-screen font-mono">
-  <h1 class="text-2xl mb-6">📹 Mobile Screen + Mic Recorder</h1>
 
-  <video id="preview" class="w-80 h-60 bg-black mb-4" autoplay muted></video>
+<body>
 
-  <div class="flex space-x-4">
-    <button id="startBtn" class="px-4 py-2 bg-green-600 rounded">Start Recording</button>
-    <button id="stopBtn" class="px-4 py-2 bg-red-600 rounded" disabled>Stop Recording</button>
+  <h1>
+    📷 Camera Recorder
+    <span class="recording-dot" id="recDot"></span>
+  </h1>
+
+  <video id="preview" autoplay playsinline muted></video>
+
+  <div class="controls">
+    <button id="startBtn">Start</button>
+    <button id="stopBtn" disabled>Stop</button>
   </div>
 
-  <a id="downloadLink" class="mt-4 text-blue-400 underline hidden">Download Recording</a>
+  <a id="downloadLink">Download Recording</a>
 
   <script src="script.js"></script>
+
 </body>
 </html>
